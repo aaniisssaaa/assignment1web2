@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+  <title>BMI Calculator</title>
+</head>
+<body>
+  <div class="container">
+    <h1>BMI Calculator</h1>
+
+    <form id="bmiForm" method="post" action="/calculate-bmi">
+      <label for="weight">Weight (kg)</label>
+      <input type="number" step="0.1" id="weight" name="weight" required placeholder="e.g. 70">
+
+      <label for="height">Height (m)</label>
+      <input type="number" step="0.01" id="height" name="height" required placeholder="e.g. 1.75">
+
+      <button type="submit" class="btn">Calculate BMI</button>
+    </form>
+
+    <footer>
+      <p>Enter your weight in kilograms and height in meters.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('bmiForm').addEventListener('submit', function (e) {
+      const weight = parseFloat(document.getElementById('weight').value);
+      const height = parseFloat(document.getElementById('height').value);
+
+      if (!isFinite(weight) || !isFinite(height) || weight <= 0 || height <= 0) {
+        e.preventDefault();
+        alert('Please enter positive numbers for weight and height.');
+        return false;
+      }
+
+      return true;
+    });
+  </script>
+</body>
+</html>

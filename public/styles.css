@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  margin: 0;
+  background: #f6f8fa;
+  color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(18, 38, 63, 0.08);
+}
+h1 { margin-top: 0; text-align: center; }
+form { display: grid; gap: 12px; }
+label { font-size: 0.9rem; }
+input[type="number"] {
+  padding: 10px 12px;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+.btn {
+  display: inline-block;
+  background: #0366d6;
+  color: #fff;
+  padding: 10px 14px;
+  text-decoration: none;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(0.95); }
+footer { margin-top: 14px; font-size: 0.9rem; color: #555; text-align:center }
+
+.bmi-result { margin: 16px 0; padding: 14px; border-radius: 8px; color: #fff; text-align:center }
+.bmi-result p { margin: 6px 0 }
+.bmi-result.normal { background: #2ecc71; } /* green */
+.bmi-result.overweight { background: #f1c40f; color: #222; } /* yellow */
+.bmi-result.obese { background: #e74c3c; } /* red */
+.bmi-result.underweight { background: #3498db; } /* blue */
+
+@media (max-width: 520px) {
+  .container { margin: 16px; padding: 18px }
+}
